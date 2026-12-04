@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طريقة عمل المكرونة بالبشاميل</title>
+
+<!--
+  ============================================================
+  📘 تعليمات التعديل (هذا الكلام لا يظهر في الصفحة إطلاقًا)
+  ============================================================
+
+  1) إضافة خطوة جديدة في الطريقة:
+     ابحث عن التعليق "أضف خطوة جديدة هنا" والصق قبله:
+
+       <li class="step">
+         <h3>عنوان الخطوة</h3>
+         <p>اكتب الشرح هنا.</p>
+       </li>
+
+  2) إضافة مكوّن جديد:
+     ابحث عن التعليق "أضف مكوّنًا جديدًا هنا" وأضف سطرًا:
+
+       <li>اسم المكوّن والكمية</li>
+
+  3) إضافة نصيحة جديدة:
+     ابحث عن التعليق "أضف نصيحة جديدة هنا" وأضف:
+
+       <li>نص النصيحة</li>
+
+  4) إضافة فقرة عادية:
+       <p>اكتب النص هنا.</p>
+
+  5) إضافة قسم كامل بعنوان خاص (الصقه داخل <main> بين أي قسمين):
+
+       <section class="card">
+         <h2>عنوان القسم</h2>
+         <p>النص الخاص بالقسم.</p>
+       </section>
+
+  6) تغيير نص موجود:
+     عدّل الكلام الذي بين الوسوم فقط، مثل: <p>هذا النص</p>
+
+  7) تنسيقات سريعة داخل أي نص:
+       <strong>نص غليظ</strong>
+       <mark>نص مميز بالأصفر</mark>
+       <br>  (سطر جديد)
+
+  8) تغيير الألوان:
+     في أعلى قسم <style> ستجد المتغيرات (--accent و --accent-2 و --bg)،
+     غيّر قيم الألوان هناك وسيتغير شكل الموقع كله.
+
+  9) تغيير عنوان الصفحة الكبير:
+     ابحث عن <h1> داخل <header class="hero"> وعدّل النص.
+
+  ملاحظات:
+     - احفظ الملف بصيغة UTF-8 حتى تظهر الحروف العربية بشكل صحيح.
+     - بعد الحفظ أعد تحديث الصفحة في المتصفح لرؤية التغيير.
+     - كل تعليق مثل هذا بين علامتي بداية ونهاية التعليق لا يراه الزائر.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fff8ef;
+    --card: #ffffff;
+    --ink: #2b2118;
+    --muted: #7a6a5c;
+    --accent: #e8590c;
+    --accent-2: #ffb703;
+    --soft: #ffe8d1;
+    --radius: 22px;
+    --shadow: 0 10px 30px rgba(120, 70, 20, .12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.9;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 248, 239, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #f1dfc9;
+  }
+  nav .inner {
+    max-width: 1000px; margin: auto; padding: 12px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 900; color: var(--accent); font-size: 1.2rem; }
+  nav ul { list-style: none; display: flex; gap: 20px; }
+  nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+
+  header.hero {
+    background: linear-gradient(135deg, #e8590c 0%, #ff922b 55%, #ffb703 100%);
+    color: #fff;
+    text-align: center;
+    padding: 90px 20px 110px;
+    border-bottom-left-radius: 50% 40px;
+    border-bottom-right-radius: 50% 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::before, header.hero::after {
+    content: ""; position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.12);
+  }
+  header.hero::before { width: 300px; height: 300px; top: -100px; right: -80px; }
+  header.hero::after  { width: 200px; height: 200px; bottom: -60px; left: -40px; }
+  .hero .emoji { font-size: 4rem; display: block; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; line-height: 1.4; }
+  .hero p { max-width: 560px; margin: 14px auto 28px; font-size: 1.1rem; opacity: .95; }
+  .btn {
+    display: inline-block; background: #fff; color: var(--accent);
+    padding: 12px 30px; border-radius: 999px; text-decoration: none;
+    font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-3px); }
+
+  main { max-width: 1000px; margin: -50px auto 60px; padding: 0 20px; position: relative; z-index: 2; }
+
+  .info {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px; margin-bottom: 40px;
+  }
+  .info div {
+    background: var(--card); border-radius: var(--radius); padding: 20px;
+    text-align: center; box-shadow: var(--shadow);
+  }
+  .info b { display: block; font-size: 1.6rem; color: var(--accent); }
+  .info span { color: var(--muted); font-size: .9rem; }
+
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    padding: 32px; margin-bottom: 30px; box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.6rem; font-weight: 900; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h2::after {
+    content: ""; flex: 1; height: 3px; border-radius: 3px;
+    background: linear-gradient(to left, transparent, var(--accent-2));
+  }
+  .card h3.sub { color: var(--accent); margin: 18px 0 6px; font-size: 1.15rem; }
+
+  .ingredients { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .ingredients ul { list-style: none; }
+  .ingredients li {
+    padding: 9px 36px 9px 0; position: relative;
+    border-bottom: 1px dashed #f0dcc4;
+  }
+  .ingredients li::before {
+    content: "✔"; position: absolute; right: 0; top: 9px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--soft); color: var(--accent);
+    font-size: .8rem; display: grid; place-items: center;
+  }
+
+  ol.steps { list-style: none; counter-reset: step; }
+  .step {
+    counter-increment: step; position: relative;
+    padding: 6px 70px 18px 0; margin-bottom: 14px;
+  }
+  .step::before {
+    content: counter(step);
+    position: absolute; right: 0; top: 4px;
+    width: 48px; height: 48px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 900; font-size: 1.3rem;
+    display: grid; place-items: center;
+    box-shadow: 0 6px 14px rgba(232, 89, 12, .35);
+  }
+  .step h3 { font-size: 1.15rem; margin-bottom: 2px; }
+  .step p { color: var(--muted); }
+
+  .tips { background: linear-gradient(135deg, #fff3e0, #ffe8d1); }
+  .tips ul { list-style: none; }
+  .tips li { padding: 6px 0; }
+  .tips li::before { content: "💡 "; }
+
+  mark { background: #ffe066; padding: 0 6px; border-radius: 6px; }
+
+  footer { text-align: center; color: var(--muted); padding: 30px 20px 50px; }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .card { padding: 22px; }
+  }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="logo">🍽️ مطبخي</div>
+    <ul>
+      <li><a href="#ingredients">المكونات</a></li>
+      <li><a href="#steps">الطريقة</a></li>
+      <li><a href="#tips">نصائح</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="emoji">🍝</span>
+  <h1>المكرونة بالبشاميل</h1>
+  <p>طبق مصري أصيل، طبقات من المكرونة واللحم المفروم وصلصة البشاميل الكريمية، مع وجه ذهبي مقرمش.</p>
+  <a class="btn" href="#steps">ابدأ التحضير</a>
+</header>
+
+<main>
+
+  <div class="info">
+    <div><b>٣٠ دقيقة</b><span>وقت التحضير</span></div>
+    <div><b>٤٥ دقيقة</b><span>وقت الفرن</span></div>
+    <div><b>٦ أشخاص</b><span>عدد الحصص</span></div>
+    <div><b>سهل</b><span>مستوى الصعوبة</span></div>
+  </div>
+
+  <section class="card" id="ingredients">
+    <h2>🛒 المكونات</h2>
+    <div class="ingredients">
+
+      <div>
+        <h3 class="sub">للمكرونة واللحمة</h3>
+        <ul>
+          <li>٥٠٠ جرام مكرونة قلم أو بيني</li>
+          <li>٤٠٠ جرام لحم مفروم</li>
+          <li>بصلة كبيرة مفرومة</li>
+          <li>٢ ملعقة كبيرة صلصة طماطم</li>
+          <li>٢ ملعقة كبيرة زيت</li>
+          <li>ملح وفلفل أسود وبهارات مشكلة</li>
+          <!-- أضف مكوّنًا جديدًا هنا -->
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="sub">لصلصة البشاميل</h3>
+        <ul>
+          <li>٤ ملاعق كبيرة سمن أو زبدة</li>
+          <li>٤ ملاعق كبيرة دقيق</li>
+          <li>لتر لبن</li>
+          <li>رشة جوزة الطيب</li>
+          <li>ملح وفلفل أبيض</li>
+          <li>جبنة موتزاريلا أو رومي للتزيين</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="card" id="steps">
+    <h2>👩‍🍳 طريقة التحضير</h2>
+    <ol class="steps">
+
+      <li class="step">
+        <h3>سلق المكرونة</h3>
+        <p>اسلقي المكرونة في ماء مغلي مملح حتى تنضج تقريبًا (حوالي ٨ دقائق)، ثم صفيها وضعيها جانبًا.</p>
+      </li>
+
+      <li class="step">
+        <h3>تحضير حشو اللحمة</h3>
+        <p>سخني الزيت في مقلاة وأضيفي البصل حتى يذبل، ثم أضيفي اللحم المفروم وقلبيه حتى يتحمر ويجف ماؤه.</p>
+      </li>
+
+      <li class="step">
+        <h3>تتبيل اللحمة</h3>
+        <p>أضيفي الملح والفلفل والبهارات وصلصة الطماطم، وقلبي لمدة ٣ دقائق ثم ارفعيها عن النار.</p>
+      </li>
+
+      <li class="step">
+        <h3>تحضير البشاميل</h3>
+        <p>ذوبي السمن في إناء على نار هادئة، أضيفي الدقيق وقلبي دقيقتين، ثم أضيفي اللبن تدريجيًا مع التقليب المستمر حتى يتماسك القوام. تبلي بالملح والفلفل الأبيض وجوزة الطيب.</p>
+      </li>
+
+      <li class="step">
+        <h3>ترتيب الطبقات</h3>
+        <p>في صينية مدهونة بقليل من الزيت، افردي نصف المكرونة، ثم اللحمة بالتساوي، ثم باقي المكرونة.</p>
+      </li>
+
+      <li class="step">
+        <h3>إضافة البشاميل</h3>
+        <p>اسكبي صلصة البشاميل فوق المكرونة وسوّي الوجه بالملعقة، ورشي الجبنة إن أحببتِ.</p>
+      </li>
+
+      <li class="step">
+        <h3>التسوية في الفرن</h3>
+        <p>ادخلي الصينية فرنًا ساخنًا على ١٨٠° مئوية لمدة ٣٠ إلى ٤٥ دقيقة، حتى يصبح الوجه ذهبيًا.</p>
+      </li>
+
+      <li class="step">
+        <h3>التقديم</h3>
+        <p>اتركيها ١٠ دقائق لتستقر، ثم قطّعيها وقدميها ساخنة. <mark>بالهنا والشفا!</mark></p>
+      </li>
+
+      <!-- أضف خطوة جديدة هنا -->
+    </ol>
+  </section>
+
+  <section class="card tips" id="tips">
+    <h2>✨ نصائح للنجاح</h2>
+    <ul>
+      <li>قلّبي البشاميل باستمرار حتى لا تتكوّن كتل.</li>
+      <li>أضيفي اللبن دافئًا للحصول على قوام ناعم.</li>
+      <li>لا تسلقي المكرونة كاملة لأنها ستكمل نضجها في الفرن.</li>
+      <li>شغّلي الشواية في آخر ٥ دقائق للحصول على وجه مقرمش.</li>
+      <!-- أضف نصيحة جديدة هنا -->
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  صُنع بحب ❤️ — تمتعوا بوجبة شهية
+</footer>
+
+</body>
+</html>
